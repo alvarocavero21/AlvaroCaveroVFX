@@ -275,15 +275,16 @@ export default function Hero() {
               whileHover={{ scale: 1.02, transition: { type: "spring", stiffness: 300, damping: 20 } }}
               style={{ margin: "0 auto", lineHeight: 0 }}
             >
-              {/* ACJ STUDIOS logo (public/brand): STUDIOS light on the dark theme, dark on the light one.
+              {/* Full name in Bebas Neue (public/brand/nombre_hero_*.webp, scripts/brand/generar_nombre.mjs): light on the
+                  dark theme, dark on the light one. Kept as an image so the intro's embers can form it and land on it.
                   id kept on the h1: wind-tunnel-smoke locates the title by it */}
               <img
-                src={isLight ? "/brand/logo_hero_claro.webp" : "/brand/logo_hero_oscuro.webp"}
-                alt="ACJ Studios"
-                width={1600}
-                height={844}
+                src={isLight ? "/brand/nombre_hero_claro.webp" : "/brand/nombre_hero_oscuro.webp"}
+                alt="Alvaro Cavero Jarne"
+                width={2289}
+                height={250}
                 className="logo-glow-idle"
-                style={{ width: "clamp(280px, 50vw, 680px)", height: "auto", display: "block", margin: "0 auto" }}
+                style={{ width: "min(1040px, 86vw)", height: "auto", display: "block", margin: "0 auto" }}
               />
             </motion.h1>
           </div>
@@ -300,9 +301,6 @@ export default function Hero() {
               justifyContent: "center",
             }}
           >
-            <span style={{ fontVariationSettings: "'wght' 100" }}>
-              <SplitText text="ALVARO CAVERO" stagger={0.03} charDuration={0.4} delay={1000} triggerOnMount />
-            </span>
             <span style={{ fontVariationSettings: "'wght' 400", animation: "weight-pulse 3s ease-in-out 1.8s infinite" }}>
               <SplitText text="VFX ARTIST" stagger={0.03} charDuration={0.4} delay={1200} triggerOnMount />
             </span>

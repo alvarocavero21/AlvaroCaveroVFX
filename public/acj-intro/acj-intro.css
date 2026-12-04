@@ -34,7 +34,7 @@ html.acj-intro-activa body { visibility: hidden; }
 /* same width as the Hero logo (components/Hero.tsx) so the hand-over is a perfect overlap */
 .acj-logo {
   position: relative;
-  width: clamp(280px, 50vw, 680px);
+  width: min(1040px, 86vw);
   height: auto;
   display: block;
   opacity: 0;

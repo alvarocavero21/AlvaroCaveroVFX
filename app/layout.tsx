@@ -5,13 +5,13 @@ import ThemeToggle from "@/components/ui/theme-toggle";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://alvaro-cavero-vfx.vercel.app"),
-  title: "ACJ Studios | Alvaro Cavero, VFX Artist",
+  title: "Alvaro Cavero Jarne | VFX Artist · ACJ Studios",
   description:
     "Alvaro Cavero, VFX Artist based in Madrid. Specializing in photorealistic destruction, fire, water simulation and cinematic rendering for cinema and games. Houdini · Karma · Nuke · Unreal Engine.",
   keywords: ["VFX Artist", "Houdini", "Karma XPU", "Nuke", "Unreal Engine", "Pyro", "FLIP Fluids", "Destruction VFX"],
-  authors: [{ name: "Alvaro Cavero" }],
+  authors: [{ name: "Alvaro Cavero Jarne" }],
   openGraph: {
-    title: "ACJ Studios | Alvaro Cavero, VFX Artist",
+    title: "Alvaro Cavero Jarne | VFX Artist · ACJ Studios",
     description: "Photorealistic FX for cinema and games: destruction, pyro and FLIP water in Houdini.",
     type: "website",
   },
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* ACJ STUDIOS intro v2 (once per visit, skippable, ~1.6 s): embers gather into the logo, which then flies
             onto the Hero logo while the black burns away. Plain blocking script on purpose: it has to hide the page
             before the first paint. Source: public/acj-intro/acj-intro.js */}
-        <link rel="preload" as="image" href="/brand/logo_hero_oscuro.webp" />
+        <link rel="preload" as="image" href="/brand/nombre_hero_oscuro.webp" />
         <link rel="stylesheet" href="/acj-intro/acj-intro.css" />
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/acj-intro/acj-intro.js" />

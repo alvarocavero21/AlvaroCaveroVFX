@@ -1,4 +1,4 @@
-/* ACJ STUDIOS intro v2 (~1.6 s). Loaded in <head>, no defer, after acj-intro.css.
+/* ACJ STUDIOS intro v2 (since 2026-12-04 it forms the full name, ALVARO CAVERO JARNE, instead of the tiger logo) (~1.6 s). Loaded in <head>, no defer, after acj-intro.css.
    Sequence (same language as the Hero's GPU embers):
      green embers rise from the bottom of a black screen → they gather into the ACJ STUDIOS logo → the logo lights
      up with a sweep → the black backdrop burns away from the bottom up (an ember edge) revealing the Hero, while the
@@ -17,7 +17,8 @@
   var html = document.documentElement;
   var reducido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var LENTO = parseFloat((location.search.match(/[?&]lento=([\d.]+)/) || [])[1]) || 1;
-  var LOGO = "/brand/logo_hero_oscuro.webp";
+  // since 2026-12-04 the "logo" is the full name (ALVARO CAVERO JARNE), no tiger
+  var LOGO = "/brand/nombre_hero_oscuro.webp";
   html.classList.add("acj-intro-activa");
   window.__acjRelevo = false;
 
@@ -87,7 +88,8 @@
   function preparar(im) {
     rectIntro = logoEl.getBoundingClientRect();
     var pequeno = innerWidth < 768;
-    var cw = pequeno ? 110 : 170, ch = Math.round(cw * im.height / im.width);
+    // the name is ~9:1, so it needs more columns than the old square-ish logo to keep enough rows
+    var cw = pequeno ? 240 : 380, ch = Math.round(cw * im.height / im.width);
     var c0 = document.createElement("canvas");
     c0.width = cw; c0.height = ch;
     var x0 = c0.getContext("2d");
