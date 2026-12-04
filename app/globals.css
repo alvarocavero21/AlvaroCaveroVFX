@@ -113,6 +113,11 @@ body {
   100% { transform: translate(3%,-1%) }
 }
 
+/* ACJ lettering: the logo's heavy italic (Saira 900), used by the Hero name and the navbar mark (and the intro) */
+.font-acj { font-family: 'Saira', 'Arial Black', sans-serif; font-style: italic; font-weight: 900; }
+.acj-inicial { color: #5aca86; }
+.acj-marca { font-size: 28px; line-height: 1; letter-spacing: 0.18em; margin-right: -0.18em; color: #5aca86; display: block; }
+
 /* Bebas utility */
 .font-bebas { font-family: 'Bebas Neue', sans-serif; }
 

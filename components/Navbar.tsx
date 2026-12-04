@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useIntroDone } from "@/lib/intro";
+import { useIntroDone, introRelay } from "@/lib/intro";
 
 const links = [
   { label: "Showreel", section: 1 },
@@ -29,13 +29,15 @@ export default function Navbar() {
   }, []);
 
   const scrolled = currentSection > 0;
-  // the bar slides in after the ACJ STUDIOS intro, not hidden underneath it (lib/intro.ts)
+  // the bar slides in after the intro, not hidden underneath it (lib/intro.ts); when the intro's ACJ flies onto the
+  // bar's mark the bar is already in place, uncovered by the burning backdrop
+  const relay = introRelay();
   const introDone = useIntroDone();
   if (!introDone) return null;
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
+      initial={relay ? false : { y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, delay: 2.2, ease: "easeOut" }}
       className={`fixed top-0 inset-x-0 z-[99998] transition-all duration-500 ${
@@ -45,18 +47,14 @@ export default function Navbar() {
     >
       {/* pr-32 leaves room for the fixed theme toggle (layout.tsx) so it never covers Contact / the mobile menu button */}
       <div className="max-w-[1400px] mx-auto pl-8 pr-32 py-5 flex items-center justify-between">
-        {/* ACJ mark (public/brand/marca_nav_acj.png, cropped from the old ACJ | STUDIOS mark): green, same on both themes */}
+        {/* ACJ mark in the logo lettering (.font-acj .acj-marca, globals.css). The intro's ACJ flies onto it
+            (#acj-marca-nav, public/acj-intro/acj-intro.js) */}
         <button
           onClick={() => goto(0)}
           aria-label="ACJ — home"
           className="btn-press opacity-90 hover:opacity-100 transition-opacity duration-300"
         >
-          <img
-            src="/brand/marca_nav_acj.png"
-            alt="ACJ"
-            height={28}
-            style={{ height: 28, width: "auto", display: "block" }}
-          />
+          <span id="acj-marca-nav" className="font-acj acj-marca">ACJ</span>
         </button>
 
         {/* Desktop */}

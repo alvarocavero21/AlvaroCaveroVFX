@@ -26,12 +26,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Saira:ital,wght@1,900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
         />
-        {/* ACJ STUDIOS intro v2 (once per visit, skippable, ~1.6 s): embers gather into the logo, which then flies
-            onto the Hero logo while the black burns away. Plain blocking script on purpose: it has to hide the page
-            before the first paint. Source: public/acj-intro/acj-intro.js */}
-        <link rel="preload" as="image" href="/brand/nombre_hero_oscuro.webp" />
+        {/* ACJ intro v3 (once per visit, skippable, ~2.3 s): the full name appears, the other letters burn into embers
+            while A, C and J slide together into the ACJ mark, which flies onto the navbar's mark as the black burns
+            away. Plain blocking script on purpose: it has to hide the page before the first paint.
+            Source: public/acj-intro/acj-intro.js */}
         <link rel="stylesheet" href="/acj-intro/acj-intro.css" />
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/acj-intro/acj-intro.js" />

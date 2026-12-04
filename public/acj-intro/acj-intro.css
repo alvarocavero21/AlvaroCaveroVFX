@@ -1,6 +1,6 @@
-/* ACJ STUDIOS intro v2 (~1.6 s). The sequence lives in acj-intro.js (Web Animations + a 2D canvas for the embers);
-   this file only holds the initial state of each piece. The logo is the Hero's own image and size, so it can land
-   exactly on top of it. */
+/* ACJ intro v3 (~2.3 s). The sequence lives in acj-intro.js (Web Animations + a 2D canvas for the embers);
+   this file only holds the initial state of each piece. Lettering = the logo's (Saira italic 900, .font-acj in
+   app/globals.css): the name uses the Hero name's size, the mark the size it has before flying to the navbar. */
 
 :root {
   --acj-fondo: #000;
@@ -16,12 +16,10 @@ html.acj-intro-activa body { visibility: hidden; }
   position: fixed;
   inset: 0;
   z-index: 2147483000;
-  display: grid;
-  place-items: center;
   overflow: hidden;
   cursor: pointer;
 }
-/* the black backdrop is its own layer: it burns away from the bottom while the logo and the embers stay on top */
+/* the black backdrop is its own layer: it burns away from the bottom while the letters and the embers stay on top */
 .acj-fondo {
   position: absolute;
   inset: 0;
@@ -31,24 +29,31 @@ html.acj-intro-activa body { visibility: hidden; }
 }
 .acj-polvo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-/* same width as the Hero logo (components/Hero.tsx) so the hand-over is a perfect overlap */
-.acj-logo {
-  position: relative;
-  width: min(1040px, 86vw);
-  height: auto;
-  display: block;
-  opacity: 0;
-  transform-origin: 0 0;
-  will-change: transform, opacity;
+.acj-nombre, .acj-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  font-family: "Saira", "Arial Black", sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
 }
+/* same size and spacing as the Hero name (components/Hero.tsx) */
+.acj-nombre { font-size: clamp(26px, 5.6vw, 88px); letter-spacing: 0.04em; color: #f4f4f2; transform: translate(-50%, -50%); }
+.acj-nombre span { display: inline-block; white-space: pre; opacity: 0; will-change: transform, opacity; }
+.acj-nombre .acj-ini { color: var(--acj-verde); position: relative; z-index: 1; }
+/* the mark the initials gather into (only measured, then shown for the flight); same spacing as the navbar's
+   (.acj-marca in globals.css) */
+.acj-logo { font-size: clamp(64px, 11vw, 150px); letter-spacing: 0.18em; margin-right: -0.18em; color: var(--acj-verde);
+            visibility: hidden; transform-origin: 0 0; will-change: transform; }
+.acj-logo span { display: inline-block; }
+
 .acj-destello {
   position: fixed;
   pointer-events: none;
   background: linear-gradient(100deg, transparent 35%, rgba(170, 255, 205, 0.55) 50%, transparent 65%);
   mix-blend-mode: screen;
   opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .acj-logo { opacity: 1; }
 }

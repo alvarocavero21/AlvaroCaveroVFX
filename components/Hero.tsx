@@ -7,7 +7,7 @@ import MagneticWrapper from "./MagneticWrapper";
 import { SplitText } from "@/components/ui/split-text";
 import { useActiveSection } from "@/components/ui/variable-text";
 import { useTheme } from "@/contexts/ThemeContext";
-import { useIntroDone, introRelay } from "@/lib/intro";
+import { useIntroDone } from "@/lib/intro";
 
 const FloatingPaths = dynamic<{ position: number }>(
   () => import("@/components/ui/background-paths").then((m) => ({ default: m.FloatingPaths })),
@@ -268,24 +268,28 @@ export default function Hero() {
           <div style={{ opacity: section === 0 ? 1 : 0.08, transition: "opacity 0.7s ease" }}>
             <motion.h1
               id="coque-title"
-              // after the intro the logo is already here (the intro's logo lands on it): no entrance of its own
-              initial={introRelay() ? false : { opacity: 0, y: 24, scale: 0.96 }}
+              aria-label="Alvaro Cavero Jarne"
+              // the intro now ends on the navbar's ACJ, so the name always makes its own entrance
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.2, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
               whileHover={{ scale: 1.02, transition: { type: "spring", stiffness: 300, damping: 20 } }}
-              style={{ margin: "0 auto", lineHeight: 0 }}
+              className="font-acj logo-glow-idle"
+              style={{
+                margin: "0 auto",
+                fontSize: "clamp(26px, 5.6vw, 88px)",
+                lineHeight: 1,
+                letterSpacing: "0.04em",
+                whiteSpace: "nowrap",
+                color: isLight ? "#10151c" : "#f4f4f2",
+                transition: "color 0.4s ease",
+              }}
             >
-              {/* Full name in Bebas Neue (public/brand/nombre_hero_*.webp, scripts/brand/generar_nombre.mjs): light on the
-                  dark theme, dark on the light one. Kept as an image so the intro's embers can form it and land on it.
+              {/* Full name in the ACJ lettering (Saira italic 900, .font-acj in globals.css), the initials in green as in
+                  the logo. The intro (public/acj-intro) shows the same name and turns it into the ACJ mark.
                   id kept on the h1: wind-tunnel-smoke locates the title by it */}
-              <img
-                src={isLight ? "/brand/nombre_hero_claro.webp" : "/brand/nombre_hero_oscuro.webp"}
-                alt="Alvaro Cavero Jarne"
-                width={2289}
-                height={250}
-                className="logo-glow-idle"
-                style={{ width: "min(1040px, 86vw)", height: "auto", display: "block", margin: "0 auto" }}
-              />
+              <span className="acj-inicial">A</span>LVARO <span className="acj-inicial">C</span>AVERO{" "}
+              <span className="acj-inicial">J</span>ARNE
             </motion.h1>
           </div>
           <p
