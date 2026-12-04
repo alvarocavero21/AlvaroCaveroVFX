@@ -118,6 +118,45 @@ body {
 .acj-inicial { color: #5aca86; }
 .acj-marca { font-size: 28px; line-height: 1; letter-spacing: 0.18em; margin-right: -0.18em; color: #5aca86; display: block; }
 
+/* Relief for the Hero name (and the intro's): a 6-step extrusion down-right, a light rim on top and a soft cast
+   shadow. Light from the top left, as the italic leans. .claro = light theme (dark letters) */
+.nombre-relieve { text-shadow:
+    0 -0.012em 0 rgba(255,255,255,0.5),
+    0.010em 0.012em 0 #c9ccc8,
+    0.020em 0.024em 0 #b3b7b2,
+    0.030em 0.036em 0 #9a9e99,
+    0.040em 0.048em 0 #80857f,
+    0.050em 0.060em 0 #696e68,
+    0.060em 0.072em 0 #555a54,
+    0.07em 0.12em 0.16em rgba(0,0,0,0.7); }
+.nombre-relieve .acj-inicial, .nombre-relieve .acj-ini { text-shadow:
+    0 -0.012em 0 rgba(200,255,220,0.55),
+    0.010em 0.012em 0 #47ad70,
+    0.020em 0.024em 0 #3c9861,
+    0.030em 0.036em 0 #328354,
+    0.040em 0.048em 0 #2a6f47,
+    0.050em 0.060em 0 #225c3b,
+    0.060em 0.072em 0 #1b4a2f,
+    0.07em 0.12em 0.16em rgba(0,0,0,0.7); }
+.nombre-relieve.claro { text-shadow:
+    0 -0.012em 0 rgba(255,255,255,0.7),
+    0.010em 0.012em 0 #2b3440,
+    0.020em 0.024em 0 #39434f,
+    0.030em 0.036em 0 #48525e,
+    0.040em 0.048em 0 #58626e,
+    0.050em 0.060em 0 #69737f,
+    0.060em 0.072em 0 #7a848f,
+    0.07em 0.12em 0.16em rgba(0,0,0,0.22); }
+.nombre-relieve.claro .acj-inicial { text-shadow:
+    0 -0.012em 0 rgba(255,255,255,0.7),
+    0.010em 0.012em 0 #47ad70,
+    0.020em 0.024em 0 #3f9e65,
+    0.030em 0.036em 0 #378f5b,
+    0.040em 0.048em 0 #308151,
+    0.050em 0.060em 0 #2a7448,
+    0.060em 0.072em 0 #24683f,
+    0.07em 0.12em 0.16em rgba(0,0,0,0.22); }
+
 /* Bebas utility */
 .font-bebas { font-family: 'Bebas Neue', sans-serif; }
 

@@ -274,7 +274,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.2, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
               whileHover={{ scale: 1.02, transition: { type: "spring", stiffness: 300, damping: 20 } }}
-              className="font-acj logo-glow-idle"
+              className={`font-acj nombre-relieve logo-glow-idle${isLight ? " claro" : ""}`}
               style={{
                 margin: "0 auto",
                 fontSize: "clamp(26px, 5.6vw, 88px)",

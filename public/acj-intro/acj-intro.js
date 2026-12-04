@@ -165,8 +165,9 @@
                  { transform: "translate(" + (t.left - r.left) + "px," + (t.top - r.top) + "px) scale(" + s + ")" }],
                 { duration: T.juntaDur * LENTO, delay: (T.junta + n * 40) * LENTO,
                   easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" });
-      l.animate([{ textShadow: "0 0 0 rgba(90,202,134,0)" }, { textShadow: "0 0 0.35em rgba(90,202,134,0.55)" },
-                 { textShadow: "0 0 0.12em rgba(90,202,134,0.25)" }],
+      // from its relief (acj-intro.css) to a flat glow, as flat as the mark it becomes (implicit first keyframe)
+      l.animate([{ textShadow: "0 0 0.35em rgba(90,202,134,0.55)", offset: 0.6 },
+                 { textShadow: "0 0 0.12em rgba(90,202,134,0.25)", offset: 1 }],
                 { duration: (T.juntaDur + 400) * LENTO, delay: T.junta * LENTO, fill: "forwards" });
     });
     // 3. the mark lights up with a green sweep

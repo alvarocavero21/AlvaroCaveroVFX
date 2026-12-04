@@ -44,6 +44,25 @@ html.acj-intro-activa body { visibility: hidden; }
 .acj-nombre { font-size: clamp(26px, 5.6vw, 88px); letter-spacing: 0.04em; color: #f4f4f2; transform: translate(-50%, -50%); }
 .acj-nombre span { display: inline-block; white-space: pre; opacity: 0; will-change: transform, opacity; }
 .acj-nombre .acj-ini { color: var(--acj-verde); position: relative; z-index: 1; }
+/* same relief as the Hero name (.nombre-relieve in app/globals.css, dark theme) */
+.acj-nombre span { text-shadow:
+    0 -0.012em 0 rgba(255,255,255,0.5),
+    0.010em 0.012em 0 #c9ccc8,
+    0.020em 0.024em 0 #b3b7b2,
+    0.030em 0.036em 0 #9a9e99,
+    0.040em 0.048em 0 #80857f,
+    0.050em 0.060em 0 #696e68,
+    0.060em 0.072em 0 #555a54,
+    0.07em 0.12em 0.16em rgba(0,0,0,0.7); }
+.acj-nombre span.acj-ini { text-shadow:
+    0 -0.012em 0 rgba(200,255,220,0.55),
+    0.010em 0.012em 0 #47ad70,
+    0.020em 0.024em 0 #3c9861,
+    0.030em 0.036em 0 #328354,
+    0.040em 0.048em 0 #2a6f47,
+    0.050em 0.060em 0 #225c3b,
+    0.060em 0.072em 0 #1b4a2f,
+    0.07em 0.12em 0.16em rgba(0,0,0,0.7); }
 /* the mark the initials gather into (only measured, then shown for the flight); same spacing as the navbar's
    (.acj-marca in globals.css) */
 .acj-logo { font-size: clamp(64px, 11vw, 150px); letter-spacing: 0.18em; margin-right: -0.18em; color: var(--acj-verde);
