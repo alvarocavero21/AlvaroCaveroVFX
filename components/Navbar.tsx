@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTheme } from "@/contexts/ThemeContext";
 import { useIntroDone } from "@/lib/intro";
 
 const links = [
@@ -17,7 +16,6 @@ const goto = (section: number) =>
 export default function Navbar() {
   const [currentSection, setCurrentSection] = useState(0);
   const [open, setOpen] = useState(false);
-  const { theme } = useTheme();
 
   useEffect(() => {
     const onSection = (e: Event) => setCurrentSection((e as CustomEvent<number>).detail);
@@ -47,15 +45,15 @@ export default function Navbar() {
     >
       {/* pr-32 leaves room for the fixed theme toggle (layout.tsx) so it never covers Contact / the mobile menu button */}
       <div className="max-w-[1400px] mx-auto pl-8 pr-32 py-5 flex items-center justify-between">
-        {/* ACJ | STUDIOS mark (public/brand, generated from the logo); STUDIOS follows the theme */}
+        {/* ACJ mark (public/brand/marca_nav_acj.png, cropped from the old ACJ | STUDIOS mark): green, same on both themes */}
         <button
           onClick={() => goto(0)}
-          aria-label="ACJ Studios — home"
+          aria-label="ACJ — home"
           className="btn-press opacity-90 hover:opacity-100 transition-opacity duration-300"
         >
           <img
-            src={theme === "light" ? "/brand/marca_nav_claro.png" : "/brand/marca_nav_oscuro.png"}
-            alt="ACJ Studios"
+            src="/brand/marca_nav_acj.png"
+            alt="ACJ"
             height={28}
             style={{ height: 28, width: "auto", display: "block" }}
           />
