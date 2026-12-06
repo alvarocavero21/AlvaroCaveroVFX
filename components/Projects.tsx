@@ -29,7 +29,8 @@ type Project = {
   poster?: string;
 };
 
-// Ordered by strength, not by date: the first featured project is the big hero card
+// Ordered by strength, not by date: the first TWO featured projects are the big hero cards (side by side),
+// the other featured ones go in a row of medium cards below
 const projects: Project[] = [
   {
     id: 1,
@@ -45,20 +46,6 @@ const projects: Project[] = [
     youtubeId: "IB88b5-tjHg",
   },
   {
-    id: 13,
-    title: "RE-ENTRY",
-    discipline: "FIRE & SMOKE",
-    tier: "featured",
-    tagline: "A Space Shuttle breaking apart in a plasma re-entry.",
-    desc: "A Space Shuttle tearing itself apart during atmospheric re-entry — a Pyro plasma envelope, sparks and embers as particles, procedural hull tearing with peeling panels, rendered in layers with Karma XPU. The Earth was built from satellite imagery in Blender with volumetric clouds, atmosphere and a star field projected through the shot camera, and everything was composited in Nuke with light wrap, heat distortion, lens flare and a camera that reacts to the breakup. Includes a layer-by-layer breakdown.",
-    techniques: ["Pyro", "Sparks", "Hull breakup"],
-    software: ["Houdini", "Karma", "Blender", "Nuke"],
-    breakdown: true,
-    year: "2026",
-    youtubeId: "NlZMsdZuCcI",
-    poster: "/images/posters/reentry.jpg",
-  },
-  {
     id: 14,
     title: "F-22 RAPTOR FLYBY",
     discipline: "WATER & FLUIDS",
@@ -71,6 +58,20 @@ const projects: Project[] = [
     year: "2026",
     youtubeId: "ONjLcwlRgoA",
     poster: "/images/posters/caza_agua.jpg",
+  },
+  {
+    id: 13,
+    title: "RE-ENTRY",
+    discipline: "FIRE & SMOKE",
+    tier: "featured",
+    tagline: "A Space Shuttle breaking apart in a plasma re-entry.",
+    desc: "A Space Shuttle tearing itself apart during atmospheric re-entry — a Pyro plasma envelope, sparks and embers as particles, procedural hull tearing with peeling panels, rendered in layers with Karma XPU. The Earth was built from satellite imagery in Blender with volumetric clouds, atmosphere and a star field projected through the shot camera, and everything was composited in Nuke with light wrap, heat distortion, lens flare and a camera that reacts to the breakup. Includes a layer-by-layer breakdown.",
+    techniques: ["Pyro", "Sparks", "Hull breakup"],
+    software: ["Houdini", "Karma", "Blender", "Nuke"],
+    breakdown: true,
+    year: "2026",
+    youtubeId: "NlZMsdZuCcI",
+    poster: "/images/posters/reentry.jpg",
   },
   {
     id: 2,
@@ -89,7 +90,7 @@ const projects: Project[] = [
     id: 11,
     title: "SINKHOLE",
     discipline: "DESTRUCTION",
-    tier: "archive",
+    tier: "featured",
     tagline: "A street collapses into a sinkhole, on a real plate.",
     desc: "A quiet boulevard caves in — the road slabs crack, tilt and fall into a sinkhole, integrated into real footage: camera track in NukeX, layered RBD fracture of the pavement, gravel trickling down the edges and falling debris, rendered with Karma and composited in Nuke. Includes a step-by-step breakdown.",
     techniques: ["RBD", "Fracture", "Plate integration"],
@@ -320,14 +321,14 @@ const enter = (i: number, inView: boolean) => ({
 
 // ── Hero card: the strongest project, big, with the text over the image ──────
 
-function HeroCard({ p, onOpen }: { p: Project; onOpen: (p: Project) => void }) {
+function HeroCard({ p, i = 0, onOpen }: { p: Project; i?: number; onOpen: (p: Project) => void }) {
   const { hovered, bind } = useHover();
   const { ref, inView } = useInView({ threshold: 0.08, triggerOnce: true });
   return (
     <SpotlightCard glowColor="gold" customSize className="w-full h-full">
       <motion.article
         ref={ref}
-        {...enter(0, inView)}
+        {...enter(i, inView)}
         {...bind}
         onClick={() => onOpen(p)}
         className="group relative h-full min-h-[260px] overflow-hidden border border-gold/25 hover:border-gold/60 transition-colors duration-500 cursor-pointer"
@@ -342,7 +343,7 @@ function HeroCard({ p, onOpen }: { p: Project; onOpen: (p: Project) => void }) {
           <PlayIcon show={hovered} size={64} />
           <div className="absolute bottom-0 inset-x-0 p-6 z-10">
             <p className="text-[9px] tracking-[0.45em] uppercase text-gold mb-2" style={SANS}>Featured</p>
-            <h3 className="text-[clamp(1.8rem,3.2vw,3rem)] leading-none tracking-wider text-white mb-2" style={BEBAS}>{p.title}</h3>
+            <h3 className="text-[clamp(1.6rem,2.4vw,2.4rem)] leading-none tracking-wider text-white mb-2" style={BEBAS}>{p.title}</h3>
             <p className="text-sm text-white/75 mb-3 max-w-xl" style={SANS}>{p.tagline}</p>
             <Chips items={p.techniques} />
           </div>
@@ -652,7 +653,7 @@ function EnergyStreamsCanvas() {
 }
 
 // ── Main Section ──────────────────────────────────────────────────────────────
-// ALL: one big featured project + the other featured ones beside it, and the archive as a compact strip below.
+// ALL: two big featured projects side by side, the other featured ones in a row below, and the archive as a compact strip.
 // A discipline filter shows just that discipline as a plain grid.
 
 export default function Projects() {
@@ -718,14 +719,16 @@ export default function Projects() {
           <AnimatePresence mode="wait">
             {active === "ALL" ? (
               <motion.div key="all" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                {/* Featured: hero + side column */}
-                <div className="grid grid-cols-1 lg:grid-cols-[1.7fr_1fr] gap-4 lg:h-[min(56vh,560px)]">
-                  <HeroCard p={featured[0]} onOpen={setOpen} />
-                  <div className="flex flex-col gap-3 min-h-0">
-                    {featured.slice(1).map((p, i) => (
-                      <SideCard key={p.id} p={p} i={i + 1} onOpen={setOpen} />
-                    ))}
-                  </div>
+                {/* Featured: two heroes side by side + a row of medium cards below (Coque, 06/12) */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:h-[min(46vh,460px)]">
+                  {featured.slice(0, 2).map((p, i) => (
+                    <HeroCard key={p.id} p={p} i={i} onOpen={setOpen} />
+                  ))}
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-3">
+                  {featured.slice(2).map((p, i) => (
+                    <SideCard key={p.id} p={p} i={i + 2} onOpen={setOpen} />
+                  ))}
                 </div>
 
                 {/* Archive */}
