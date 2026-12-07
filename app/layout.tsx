@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import ThemeToggle from "@/components/ui/theme-toggle";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://alvaro-cavero-vfx.vercel.app"),
@@ -54,6 +55,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           {children}
         </Providers>
+        {/* Vercel Web Analytics: private visit stats in the Vercel dashboard (no cookies) */}
+        <Analytics />
       </body>
     </html>
   );
