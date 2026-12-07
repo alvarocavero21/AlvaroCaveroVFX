@@ -44,6 +44,7 @@ const projects: Project[] = [
     breakdown: true,
     year: "2026",
     youtubeId: "IB88b5-tjHg",
+    poster: "/images/posters/caza_lluvia.jpg",
   },
   {
     id: 14,
@@ -99,6 +100,7 @@ const projects: Project[] = [
     breakdown: true,
     year: "2026",
     youtubeId: "zs2hsjZ_86E",
+    poster: "/images/posters/socavon.jpg",
   },
   {
     id: 2,
@@ -125,6 +127,7 @@ const projects: Project[] = [
     breakdown: true,
     year: "2026",
     youtubeId: "TY_tHvEAf8s",
+    poster: "/images/posters/coche_vuelco.jpg",
   },
   {
     id: 12,
@@ -138,6 +141,7 @@ const projects: Project[] = [
     breakdown: true,
     year: "2026",
     youtubeId: "BFuWy3oCsy4",
+    poster: "/images/posters/castillo_arena.jpg",
   },
   {
     id: 4,
@@ -151,6 +155,7 @@ const projects: Project[] = [
     breakdown: true,
     year: "2026",
     youtubeId: "s2YE5GiN7VI",
+    poster: "/images/posters/gideon.jpg",
   },
   {
     id: 5,
@@ -164,6 +169,7 @@ const projects: Project[] = [
     breakdown: true,
     year: "2026",
     youtubeId: "B4c9qWHtxd8",
+    poster: "/images/posters/rio.jpg",
   },
   {
     id: 6,
@@ -177,6 +183,7 @@ const projects: Project[] = [
     breakdown: false,
     year: "2026",
     youtubeId: "EDasAkp61AU",
+    poster: "/images/posters/suelo.jpg",
   },
   {
     id: 7,
@@ -190,6 +197,7 @@ const projects: Project[] = [
     breakdown: true,
     year: "2026",
     youtubeId: "_sHke4iLrjg",
+    poster: "/images/posters/dino.jpg",
   },
   {
     id: 8,
@@ -216,6 +224,7 @@ const projects: Project[] = [
     breakdown: true,
     year: "2025",
     youtubeId: "ECXjw5t7fQI",
+    poster: "/images/posters/nature.jpg",
   },
   {
     id: 10,
@@ -229,12 +238,15 @@ const projects: Project[] = [
     breakdown: false,
     year: "2025",
     youtubeId: "Y6ztIPGr6_Q",
+    poster: "/images/posters/ferrari.jpg",
   },
 ];
 
 const THUMB_QUALITIES = ["maxresdefault", "sddefault", "hqdefault"] as const;
 const SANS = { fontFamily: "Inter, sans-serif" } as const;
 const BEBAS = { fontFamily: "'Bebas Neue', sans-serif" } as const;
+// only the strip under the text is darkened, so the covers stay bright
+const COVER_SHADE = "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 25%, transparent 50%)";
 
 // ── Thumbnail with a muted video preview on hover ────────────────────────────
 
@@ -339,27 +351,27 @@ function HeroCard({ p, i = 0, onOpen }: { p: Project; i?: number; onOpen: (p: Pr
   const { hovered, bind } = useHover();
   const { ref, inView } = useInView({ threshold: 0.08, triggerOnce: true });
   return (
-    <SpotlightCard glowColor="gold" customSize className="w-full h-full">
+    <SpotlightCard glowColor="gold" customSize className="w-full">
       <motion.article
         ref={ref}
         {...enter(i, inView)}
         {...bind}
         onClick={() => onOpen(p)}
-        className="group relative h-full min-h-[260px] overflow-hidden border border-gold/25 hover:border-gold/60 transition-colors duration-500 cursor-pointer"
+        className="group relative overflow-hidden border border-gold/25 hover:border-gold/60 transition-colors duration-500 cursor-pointer"
         style={{ backgroundColor: "var(--bg-tertiary)" }}
       >
-        <div className="relative w-full h-full aspect-video lg:aspect-auto">
+        <div className="relative w-full aspect-video">
           <Thumb p={p} hovered={hovered} />
           {/* bottom gradient for the text */}
-          <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.35) 40%, transparent 70%)" }} />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: COVER_SHADE }} />
           <div className="absolute top-4 left-4 z-10"><Badges p={p} /></div>
           <div className="absolute top-4 right-4 z-10 text-[9px] tracking-widest text-white/60" style={SANS}>{p.year}</div>
           <PlayIcon show={hovered} size={64} />
-          <div className="absolute bottom-0 inset-x-0 p-6 z-10">
-            <p className="text-[9px] tracking-[0.45em] uppercase text-gold mb-2" style={SANS}>Featured</p>
-            <h3 className="text-[clamp(1.6rem,2.4vw,2.4rem)] leading-none tracking-wider text-white mb-2" style={BEBAS}>{p.title}</h3>
-            <p className="text-sm text-white/75 mb-3 max-w-xl" style={SANS}>{p.tagline}</p>
-            <Chips items={p.techniques} />
+          <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 z-10">
+            <p className="hidden sm:block text-[9px] tracking-[0.45em] uppercase text-gold mb-2" style={SANS}>Featured</p>
+            <h3 className="text-[clamp(1.6rem,2.4vw,2.4rem)] leading-none tracking-wider text-white sm:mb-2" style={BEBAS}>{p.title}</h3>
+            <p className="hidden sm:block text-sm text-white/75 mb-3 max-w-xl" style={SANS}>{p.tagline}</p>
+            <div className="hidden sm:block"><Chips items={p.techniques} /></div>
           </div>
           <div className="absolute top-0 inset-x-0 h-px origin-left z-20 transition-transform duration-500" style={{ background: "var(--accent)", transform: hovered ? "scaleX(1)" : "scaleX(0)" }} />
         </div>
@@ -368,7 +380,7 @@ function HeroCard({ p, i = 0, onOpen }: { p: Project; i?: number; onOpen: (p: Pr
   );
 }
 
-// ── Side card: medium, thumbnail left + text right ───────────────────────────
+// ── Side card: medium, full 16:9 cover with the text over the image ──────────
 
 function SideCard({ p, i, onOpen }: { p: Project; i: number; onOpen: (p: Project) => void }) {
   const { hovered, bind } = useHover();
@@ -379,24 +391,20 @@ function SideCard({ p, i, onOpen }: { p: Project; i: number; onOpen: (p: Project
       {...enter(i, inView)}
       {...bind}
       onClick={() => onOpen(p)}
-      className="group relative flex-1 min-h-0 flex overflow-hidden border border-gold/20 hover:border-gold/50 transition-colors duration-500 cursor-pointer"
-      style={{ backgroundColor: "var(--bg-secondary)" }}
+      className="group relative aspect-video overflow-hidden border border-gold/20 hover:border-gold/60 transition-colors duration-500 cursor-pointer"
+      style={{ backgroundColor: "var(--bg-tertiary)" }}
     >
-      <div className="relative w-[46%] shrink-0 aspect-video self-center overflow-hidden" style={{ backgroundColor: "var(--bg-tertiary)" }}>
-        <Thumb p={p} hovered={hovered} />
-        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-all duration-500" />
-        <PlayIcon show={hovered} size={40} />
-      </div>
-      <div className="flex-1 min-w-0 p-4 flex flex-col justify-center gap-1.5">
-        <p className="text-[8px] tracking-[0.35em] uppercase text-gold" style={SANS}>
+      <Thumb p={p} hovered={hovered} />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: COVER_SHADE }} />
+      <PlayIcon show={hovered} size={52} />
+      <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 z-10">
+        <p className="text-[9px] tracking-[0.35em] uppercase text-gold mb-1.5" style={SANS}>
           {p.discipline}{p.breakdown ? " · Breakdown" : ""}
         </p>
-        <h3 className="text-xl leading-none tracking-wider text-white transition-colors duration-300 group-hover:text-gold" style={BEBAS}>
-          {p.title}
-        </h3>
-        <p className="text-[11px] text-muted leading-snug" style={SANS}>{p.tagline}</p>
+        <h3 className="text-[clamp(1.5rem,1.9vw,2rem)] leading-none tracking-wider text-white sm:mb-1.5" style={BEBAS}>{p.title}</h3>
+        <p className="hidden sm:block text-xs text-white/75 leading-snug" style={SANS}>{p.tagline}</p>
       </div>
-      <div className="absolute bottom-0 inset-x-0 h-px origin-left transition-transform duration-500" style={{ background: "var(--accent)", transform: hovered ? "scaleX(1)" : "scaleX(0)" }} />
+      <div className="absolute top-0 inset-x-0 h-px origin-left z-20 transition-transform duration-500" style={{ background: "var(--accent)", transform: hovered ? "scaleX(1)" : "scaleX(0)" }} />
     </motion.article>
   );
 }
@@ -433,7 +441,7 @@ function GridCard({ p, i, onOpen }: { p: Project; i: number; onOpen: (p: Project
   );
 }
 
-// ── Archive card: compact thumbnail with the title on it ─────────────────────
+// ── Archive card: 16:9 cover with the title on it ─────────────────────
 
 function ArchiveCard({ p, i, onOpen }: { p: Project; i: number; onOpen: (p: Project) => void }) {
   const { hovered, bind } = useHover();
@@ -449,12 +457,12 @@ function ArchiveCard({ p, i, onOpen }: { p: Project; i: number; onOpen: (p: Proj
       title={p.tagline}
     >
       <Thumb p={p} hovered={hovered} preview={false} />
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.85), transparent 65%)" }} />
-      <div className="absolute bottom-0 inset-x-0 p-2.5 z-10">
-        <p className="text-[7px] tracking-[0.3em] uppercase text-gold/90 mb-0.5" style={SANS}>{p.discipline}</p>
-        <h4 className="text-sm leading-none tracking-wider text-white group-hover:text-gold transition-colors duration-300" style={BEBAS}>{p.title}</h4>
+      <div className="absolute inset-0 pointer-events-none" style={{ background: COVER_SHADE }} />
+      <div className="absolute bottom-0 inset-x-0 p-4 z-10">
+        <p className="text-[9px] tracking-[0.3em] uppercase text-gold/90 mb-1" style={SANS}>{p.discipline}</p>
+        <h4 className="text-2xl leading-none tracking-wider text-white group-hover:text-gold transition-colors duration-300" style={BEBAS}>{p.title}</h4>
       </div>
-      <PlayIcon show={hovered} size={34} />
+      <PlayIcon show={hovered} size={48} />
     </motion.article>
   );
 }
@@ -687,7 +695,7 @@ export default function Projects() {
       <div className="absolute inset-0 pointer-events-none" style={{ background: "var(--bg-primary)", opacity: 0.88, zIndex: 2 }} />
 
       <div className="relative flex-1 overflow-y-auto overscroll-contain" style={{ zIndex: 10 }}>
-        <div className="max-w-[1400px] mx-auto px-8 pt-16 pb-8">
+        <div className="max-w-[1800px] mx-auto px-5 md:px-14 pt-24 pb-12">
           <motion.div
             ref={ref}
             initial={{ opacity: 0, y: 30 }}
@@ -734,12 +742,12 @@ export default function Projects() {
             {active === "ALL" ? (
               <motion.div key="all" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
                 {/* Featured: two heroes side by side + a row of medium cards below (Coque, 06/12) */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:h-[min(46vh,460px)]">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   {featured.slice(0, 2).map((p, i) => (
                     <HeroCard key={p.id} p={p} i={i} onOpen={setOpen} />
                   ))}
                 </div>
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-3">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
                   {featured.slice(2).map((p, i) => (
                     <SideCard key={p.id} p={p} i={i + 2} onOpen={setOpen} />
                   ))}
@@ -751,9 +759,12 @@ export default function Projects() {
                     <p className="text-[9px] tracking-[0.45em] uppercase text-gold/70 whitespace-nowrap" style={SANS}>More work</p>
                     <div className="h-px flex-1 bg-gold/15" />
                   </div>
-                  <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
                     {archive.map((p, i) => (
-                      <ArchiveCard key={p.id} p={p} i={i} onOpen={setOpen} />
+                      /* two rows of three, then rows of four */
+                      <div key={p.id} className={i < 6 ? "lg:col-span-4" : "lg:col-span-3"}>
+                        <ArchiveCard p={p} i={i} onOpen={setOpen} />
+                      </div>
                     ))}
                   </div>
                 </div>
