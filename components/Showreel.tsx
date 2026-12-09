@@ -10,6 +10,10 @@ import { SplitScramble } from "@/components/ui/split-text";
 // Demo Reel 2026 v2 (2026-11-23): "Alvaro Cavero – VFX Demo Reel 2026" — dragon, fighter jet, tank, tiger,
 // rollover, river (before: b49EUAbJTvQ). null shows the "coming soon" panel.
 const SHOWREEL_ID: string | null = "9GaHtmdz0mo";
+// Own copy of the reel's YouTube cover, shown over the player until it starts. The embedded player uses YouTube's
+// hqdefault thumbnail, which their CDN keeps cached for hours after the cover is changed. To update it: save the new
+// cover (https://i.ytimg.com/vi/<id>/maxresdefault.jpg) over this file.
+const SHOWREEL_POSTER = "/images/posters/demo_reel.jpg";
 // height of YouTube's control bar, left uncovered so seek / volume / fullscreen keep working
 const CONTROLS_PX = 56;
 const FPS = 30;
@@ -21,6 +25,7 @@ export default function Showreel() {
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const iframeRef   = useRef<HTMLIFrameElement>(null);
   const playingRef  = useRef(false);
+  const [started, setStarted] = useState(false); // hides our cover once the video has been played
 
   // The overlay over the video keeps capturing wheel events (snap-scroll). Before, it let clicks through only for
   // 700 ms after a mousedown, so it took TWO clicks to play. Now a single click on it plays / pauses the video
@@ -32,6 +37,7 @@ export default function Showreel() {
   const togglePlay = () => {
     ytCommand(playingRef.current ? "pauseVideo" : "playVideo");
     playingRef.current = !playingRef.current;
+    setStarted(true);
   };
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
@@ -44,9 +50,11 @@ export default function Showreel() {
       }
       if (data?.event === "onStateChange" && typeof data.info === "number") {
         playingRef.current = data.info === 1 || data.info === 3; // playing / buffering
+        if (playingRef.current) setStarted(true);
       } else if (data?.event === "infoDelivery" && data.info && typeof data.info === "object") {
         const st = (data.info as { playerState?: number }).playerState;
         if (typeof st === "number") playingRef.current = st === 1 || st === 3;
+        if (playingRef.current) setStarted(true);
       }
     };
     window.addEventListener("message", onMessage);
@@ -158,6 +166,24 @@ export default function Showreel() {
                     onClick={togglePlay}
                     style={{ zIndex: 10, bottom: CONTROLS_PX, background: "transparent", cursor: "pointer" }}
                   />
+                  {/* Our cover with a play button, until the first play (then the player shows) */}
+                  {!started && (
+                    <div
+                      className="group absolute inset-0 flex items-center justify-center"
+                      onClick={togglePlay}
+                      style={{ zIndex: 9, cursor: "pointer" }}
+                      aria-hidden
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={SHOWREEL_POSTER} alt="" className="absolute inset-0 w-full h-full object-contain bg-black" />
+                      <span
+                        className="relative flex items-center justify-center w-16 h-16 rounded-full transition-transform duration-300 group-hover:scale-110"
+                        style={{ top: "22%", background: "rgba(0,0,0,0.55)", border: "1.5px solid var(--accent)", boxShadow: "0 0 30px rgba(var(--accent-rgb),0.35)" }}
+                      >
+                        <svg viewBox="0 0 24 24" className="w-8 h-8 ml-1" style={{ color: "var(--accent)" }} fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                      </span>
+                    </div>
+                  )}
                   <iframe
                     ref={iframeRef}
                     onLoad={startListening}
