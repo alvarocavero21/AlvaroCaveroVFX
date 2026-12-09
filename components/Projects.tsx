@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { SplitScramble } from "@/components/ui/split-text";
+import { currentSection } from "@/lib/section";
 
 // Four disciplines that actually group the work (before: 8 categories for 10 projects)
 const DISCIPLINES = ["ALL", "DESTRUCTION", "WATER & FLUIDS", "FIRE & SMOKE", "OTHER"] as const;
@@ -610,11 +611,12 @@ function EnergyStreamsCanvas() {
 
     // Pause tracking — off when tab hidden or section not visible
     let paused = false;
-    let isWorkSection = false;
+    let isWorkSection = currentSection() === 2;
 
     const updatePause = () => {
       paused = document.hidden || !isWorkSection;
     };
+    updatePause();
 
     const onVisibility = () => updatePause();
     document.addEventListener("visibilitychange", onVisibility);

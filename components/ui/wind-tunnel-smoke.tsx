@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { currentSection } from "@/lib/section";
 
 // Multi-octave turbulence field — cheap approximation of Perlin noise
 function noiseXY(x: number, y: number, t: number): { nx: number; ny: number } {
@@ -79,7 +80,7 @@ export default function WindTunnelSmoke() {
 
     // Mutable flags — read inside the RAF tick without closure issues
     let isLight  = false;
-    let isHero   = true;  // assume hero is active on mount
+    let isHero   = currentSection() === 0;  // the site opens on Work (lib/section.ts)
     let spawning = false;
     let spawnAccum = 0;
 

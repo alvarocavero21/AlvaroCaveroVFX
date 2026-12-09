@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { currentSection } from "@/lib/section";
 
 // ── Shaders ───────────────────────────────────────────────────────────────────
 
@@ -229,11 +230,12 @@ export default function WebGLBackground({ className }: Props) {
 
       // ── Visibility pausing ─────────────────────────────────────────────────
       let paused = false;
-      let isHeroSection = true;
+      let isHeroSection = currentSection() === 0;
 
       const updatePause = () => {
         paused = document.hidden || !isHeroSection;
       };
+      updatePause();
 
       const onVisibilityChange = () => updatePause();
       document.addEventListener("visibilitychange", onVisibilityChange);

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIntroDone, introRelay } from "@/lib/intro";
+import { currentSection as snapSection } from "@/lib/section";
 
 const links = [
   { label: "Showreel", section: 1 },
@@ -14,7 +15,7 @@ const goto = (section: number) =>
   window.dispatchEvent(new CustomEvent("snap-goto", { detail: section }));
 
 export default function Navbar() {
-  const [currentSection, setCurrentSection] = useState(0);
+  const [currentSection, setCurrentSection] = useState(snapSection);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {

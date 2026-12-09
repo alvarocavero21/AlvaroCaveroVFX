@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import { currentSection } from "@/lib/section";
 
 // ── useActiveSection ──────────────────────────────────────────────────────────
 // Subscribes to snap-section events from SnapScrollContainer.
 // Returns the current active section index (0 = Hero, 1 = Showreel, …).
 
 export function useActiveSection(): number {
-  const [section, setSection] = useState(0);
+  const [section, setSection] = useState(currentSection);
 
   useEffect(() => {
     const handler = (e: Event) =>

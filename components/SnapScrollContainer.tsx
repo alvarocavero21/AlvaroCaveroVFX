@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, Children } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useIntroDone } from "@/lib/intro";
+import { START_SECTION, setCurrentSection } from "@/lib/section";
 
 const DURATION = 800;
 const EASING   = "cubic-bezier(0.76, 0, 0.24, 1)";
@@ -14,6 +17,70 @@ const SECTIONS = [
   { name: "Contact"  },
 ] as const;
 const TOTAL = SECTIONS.length; // 4 — immutable
+// what the up / down hints call each section
+const HINT_NAMES = ["Home", "Demo Reel", "Work", "Contact"] as const;
+
+// ── Up / down hints ───────────────────────────────────────────────────────────
+// Right edge (sm and up): "Demo Reel" above with an arrow up, "Contact" below with an arrow down, and so on for
+// whatever is above and below the current section. Phones: two small labels, top and bottom centre. Click = go there.
+function SectionHint({ dir, target, onGo }: { dir: "up" | "down"; target: number; onGo: (i: number) => void }) {
+  const up = dir === "up";
+  const name = HINT_NAMES[target];
+  const arrow = (
+    <svg className="hint-arrow w-4 h-4" style={{ color: "var(--accent)", animation: `${up ? "hint-bob-up" : "hint-bob-down"} 1.8s ease-in-out infinite` }}
+      fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden>
+      <path strokeLinecap="round" strokeLinejoin="round" d={up ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} />
+    </svg>
+  );
+  const track = (
+    <span className="relative block w-[2px] h-10 overflow-hidden rounded-full" style={{ background: "rgba(127,127,127,0.25)" }} aria-hidden>
+      <span className="absolute left-0 block w-[2px] h-5"
+        style={{ background: "linear-gradient(to bottom, transparent, var(--accent), transparent)", animation: `${up ? "hint-run-up" : "hint-run-down"} 1.8s ease-in-out infinite` }} />
+    </span>
+  );
+  const label = (
+    <span className="text-[12px] font-medium tracking-[0.42em] uppercase group-hover:brightness-125 transition-all duration-300"
+      style={{ fontFamily: "Inter, sans-serif", writingMode: "vertical-rl", color: "var(--accent)", textShadow: "0 0 10px color-mix(in srgb, var(--accent) 55%, transparent)" }}>
+      {name}
+    </span>
+  );
+  return (
+    <>
+      {/* sm and up: vertical, on the right edge, above / below the section dots */}
+      <motion.button
+        type="button"
+        aria-label={`Scroll ${dir} to ${name}`}
+        onClick={() => onGo(target)}
+        initial={{ opacity: 0, y: up ? -10 : 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: up ? -10 : 10 }}
+        transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+        className="group hidden sm:flex flex-col items-center gap-3"
+        style={{ position: "fixed", right: 18, zIndex: 99998, cursor: "pointer", background: "none", border: "none", padding: 0, ...(up ? { top: 96 } : { bottom: 36 }) }}
+      >
+        {up ? <>{arrow}{track}{label}</> : <>{label}{track}{arrow}</>}
+      </motion.button>
+      {/* phones: a small label at the top or bottom centre */}
+      <motion.button
+        type="button"
+        aria-label={`Scroll ${dir} to ${name}`}
+        onClick={() => onGo(target)}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.5 }}
+        className="flex sm:hidden items-center gap-1.5 text-[10px] font-medium tracking-[0.3em] uppercase"
+        style={{
+          position: "fixed", left: 0, right: 0, margin: "0 auto", width: "max-content", zIndex: 99998, ...(up ? { top: 70 } : { bottom: 14 }),
+          fontFamily: "Inter, sans-serif", color: "var(--accent)", padding: "5px 12px", borderRadius: 999,
+          background: "color-mix(in srgb, var(--bg-primary) 70%, transparent)", border: "1px solid rgba(var(--accent-rgb),0.25)",
+        }}
+      >
+        {up ? <>{arrow}{name}</> : <>{name}{arrow}</>}
+      </motion.button>
+    </>
+  );
+}
 
 // ── Per-dot component ─────────────────────────────────────────────────────────
 function NavDot({
@@ -82,29 +149,34 @@ function NavDot({
 
 // ── Main container ────────────────────────────────────────────────────────────
 export default function SnapScrollContainer({ children }: { children: React.ReactNode }) {
-  const [current, setCurrent] = useState(0);
+  // the site opens on Work (lib/section.ts); Home and the Demo Reel are above it, Contact below
+  const [current, setCurrent] = useState(START_SECTION);
   const { theme } = useTheme();
   const isLight       = theme === "light";
   const transitioning = useRef(false);
-  const currentRef    = useRef(0);
+  const currentRef    = useRef(START_SECTION);
   const touchStartY   = useRef(0);
+  const introDone     = useIntroDone();
 
   const goTo = useCallback((next: number) => {
     if (next < 0 || next >= TOTAL) return;
     if (next === currentRef.current) return;
     transitioning.current = true;
     currentRef.current    = next;
+    setCurrentSection(next);
     setCurrent(next);
     window.dispatchEvent(new CustomEvent("snap-section", { detail: next }));
     setTimeout(() => { transitioning.current = false; }, DURATION + 100);
   }, []);
 
-  // Prevent browser scroll-restoration from showing a section other than Hero on reload
+  // Prevent browser scroll-restoration from moving the page; announce the starting section to whatever listens
   useEffect(() => {
     if (typeof window !== "undefined" && "scrollRestoration" in history) {
       history.scrollRestoration = "manual";
     }
     window.scrollTo(0, 0);
+    setCurrentSection(START_SECTION);
+    window.dispatchEvent(new CustomEvent("snap-section", { detail: START_SECTION }));
   }, []);
 
   useEffect(() => {
@@ -288,6 +360,20 @@ export default function SnapScrollContainer({ children }: { children: React.Reac
           />
         ))}
       </nav>
+
+      {/* What's above and below: shown once the intro has finished, swapped on every section change */}
+      {introDone && (
+        <AnimatePresence mode="wait">
+          <motion.div key={current} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.45 } }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+            {current > 0 && (
+              <SectionHint dir="up" target={current - 1} onGo={(i) => { transitioning.current = false; goTo(i); }} />
+            )}
+            {current < TOTAL - 1 && (
+              <SectionHint dir="down" target={current + 1} onGo={(i) => { transitioning.current = false; goTo(i); }} />
+            )}
+          </motion.div>
+        </AnimatePresence>
+      )}
     </>
   );
 }
