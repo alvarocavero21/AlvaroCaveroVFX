@@ -61,18 +61,18 @@ const projects: Project[] = [
     poster: "/images/posters/caza_agua.jpg",
   },
   {
-    id: 13,
-    title: "RE-ENTRY",
+    id: 16,
+    title: "PILOT VS SOLDIER",
     discipline: "FIRE & SMOKE",
     tier: "featured",
-    tagline: "A Space Shuttle breaking apart in a plasma re-entry.",
-    desc: "A Space Shuttle tearing itself apart during atmospheric re-entry — a Pyro plasma envelope, sparks and embers as particles, procedural hull tearing with peeling panels, rendered in layers with Karma XPU. The Earth was built from satellite imagery in Blender with volumetric clouds, atmosphere and a star field projected through the shot camera, and everything was composited in Nuke with light wrap, heat distortion, lens flare and a camera that reacts to the breakup. Includes a layer-by-layer breakdown.",
-    techniques: ["Pyro", "Sparks", "Hull breakup"],
-    software: ["Houdini", "Karma", "Blender", "Nuke"],
+    tagline: "A rocket-gauntlet pilot fights a cyborg at a snowed-in base at night.",
+    desc: "A pilot with a rocket-powered gauntlet takes on a cyborg soldier at a snowed-in military base at night — a collaboration with animator Ahmad Firdaus, who animated the fight in Maya. I took it from grey animation to a finished shot: a night environment in Unreal Engine 5.8 (KitBash3D Future Warfare and Poly Haven), both characters textured from scratch, and FX in Houdini rendered with Karma XPU over the Unreal plate — blowtorch thruster flames, smoke, sparks, the gauntlet's electric charge, snow and dust from every hit, and a wall that cracks and breaks with RBD. Composited in Nuke, with full sound design from CC0 recordings. Includes an FX breakdown. Animation by Ahmad Firdaus.",
+    techniques: ["Pyro", "RBD", "Unreal Engine"],
+    software: ["Houdini", "Karma", "Unreal Engine", "Nuke"],
     breakdown: true,
     year: "2026",
-    youtubeId: "NlZMsdZuCcI",
-    poster: "/images/posters/reentry.jpg",
+    youtubeId: "qi6wArOdL9Q",
+    poster: "/images/posters/pilot_vs_soldier.jpg",
   },
   {
     id: 15,
@@ -101,6 +101,20 @@ const projects: Project[] = [
     year: "2026",
     youtubeId: "zs2hsjZ_86E",
     poster: "/images/posters/socavon.jpg",
+  },
+  {
+    id: 13,
+    title: "RE-ENTRY",
+    discipline: "FIRE & SMOKE",
+    tier: "archive",
+    tagline: "A Space Shuttle breaking apart in a plasma re-entry.",
+    desc: "A Space Shuttle tearing itself apart during atmospheric re-entry — a Pyro plasma envelope, sparks and embers as particles, procedural hull tearing with peeling panels, rendered in layers with Karma XPU. The Earth was built from satellite imagery in Blender with volumetric clouds, atmosphere and a star field projected through the shot camera, and everything was composited in Nuke with light wrap, heat distortion, lens flare and a camera that reacts to the breakup. Includes a layer-by-layer breakdown.",
+    techniques: ["Pyro", "Sparks", "Hull breakup"],
+    software: ["Houdini", "Karma", "Blender", "Nuke"],
+    breakdown: true,
+    year: "2026",
+    youtubeId: "NlZMsdZuCcI",
+    poster: "/images/posters/reentry.jpg",
   },
   {
     id: 2,
@@ -675,6 +689,14 @@ function EnergyStreamsCanvas() {
 }
 
 // ── Main Section ──────────────────────────────────────────────────────────────
+// Archive grid (12 columns): rows of three; 10 items = 2 rows of three + one of four, 11 = 3 rows of three + one of two
+function archiveSpan(i: number, n: number) {
+  const r = n % 3;
+  if (r === 1 && n >= 4 && i >= n - 4) return "lg:col-span-3";
+  if (r === 2 && i >= n - 2) return "lg:col-span-6";
+  return "lg:col-span-4";
+}
+
 // ALL: two big featured projects side by side, the other featured ones in a row below, and the archive as a compact strip.
 // A discipline filter shows just that discipline as a plain grid.
 
@@ -761,8 +783,8 @@ export default function Projects() {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
                     {archive.map((p, i) => (
-                      /* two rows of three, then rows of four */
-                      <div key={p.id} className={i < 6 ? "lg:col-span-4" : "lg:col-span-3"}>
+                      /* rows of three; the leftover goes in a last row of four (1 left over) or of two (2 left over) */
+                      <div key={p.id} className={archiveSpan(i, archive.length)}>
                         <ArchiveCard p={p} i={i} onOpen={setOpen} />
                       </div>
                     ))}
