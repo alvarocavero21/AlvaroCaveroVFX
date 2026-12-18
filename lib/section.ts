@@ -1,7 +1,7 @@
 // Snap sections: 0 = Hero, 1 = Showreel, 2 = Work, 3 = Contact (same order as app/page.tsx and SnapScrollContainer).
-// The site opens on Work. SnapScrollContainer keeps the live section in window.__snapSection, so components that
+// The site opens on the Showreel. SnapScrollContainer keeps the live section in window.__snapSection, so components that
 // mount later (they're loaded with next/dynamic) start in the right state instead of assuming the Hero.
-export const START_SECTION = 2;
+export const START_SECTION = 1;
 
 export function currentSection(): number {
   if (typeof window === "undefined") return START_SECTION;

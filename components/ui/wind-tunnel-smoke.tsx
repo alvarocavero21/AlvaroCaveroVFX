@@ -80,7 +80,7 @@ export default function WindTunnelSmoke() {
 
     // Mutable flags — read inside the RAF tick without closure issues
     let isLight  = false;
-    let isHero   = currentSection() === 0;  // the site opens on Work (lib/section.ts)
+    let isHero   = currentSection() === 0;  // the site opens on the Showreel (lib/section.ts)
     let spawning = false;
     let spawnAccum = 0;
 

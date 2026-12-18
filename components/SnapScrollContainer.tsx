@@ -149,7 +149,7 @@ function NavDot({
 
 // ── Main container ────────────────────────────────────────────────────────────
 export default function SnapScrollContainer({ children }: { children: React.ReactNode }) {
-  // the site opens on Work (lib/section.ts); Home and the Demo Reel are above it, Contact below
+  // the site opens on the Demo Reel (lib/section.ts); Home is above it, Work and Contact below
   const [current, setCurrent] = useState(START_SECTION);
   const { theme } = useTheme();
   const isLight       = theme === "light";
