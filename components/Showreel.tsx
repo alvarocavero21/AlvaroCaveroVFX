@@ -7,6 +7,8 @@ import { BGPattern } from "@/components/ui/bg-pattern";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { SplitScramble } from "@/components/ui/split-text";
 
+// Reel "Top 5" (2026-12-18), hosted here (not on YouTube). Set to null to go back to the YouTube reel below.
+const SHOWREEL_FILE: string | null = "/videos/reel_top5.mp4";
 // Demo Reel 2026 v2 (2026-11-23): "Alvaro Cavero – VFX Demo Reel 2026" — dragon, fighter jet, tank, tiger,
 // rollover, river (before: b49EUAbJTvQ). null shows the "coming soon" panel.
 const SHOWREEL_ID: string | null = "9GaHtmdz0mo";
@@ -16,7 +18,7 @@ const SHOWREEL_ID: string | null = "9GaHtmdz0mo";
 const SHOWREEL_POSTER = "/images/posters/demo_reel.jpg";
 // height of YouTube's control bar, left uncovered so seek / volume / fullscreen keep working
 const CONTROLS_PX = 56;
-const FPS = 30;
+const FPS = SHOWREEL_FILE ? 24 : 30;
 
 export default function Showreel() {
   const { ref, inView } = useInView({ threshold: 0.25, triggerOnce: false });
@@ -24,6 +26,7 @@ export default function Showreel() {
   const startRef    = useRef<number | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const iframeRef   = useRef<HTMLIFrameElement>(null);
+  const videoRef    = useRef<HTMLVideoElement>(null);
   const playingRef  = useRef(false);
   const [started, setStarted] = useState(false); // hides our cover once the video has been played
 
@@ -35,6 +38,11 @@ export default function Showreel() {
     iframeRef.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
   };
   const togglePlay = () => {
+    if (SHOWREEL_FILE) {
+      videoRef.current?.play().catch(() => {});
+      setStarted(true);
+      return;
+    }
     ytCommand(playingRef.current ? "pauseVideo" : "playVideo");
     playingRef.current = !playingRef.current;
     setStarted(true);
@@ -155,17 +163,17 @@ export default function Showreel() {
               className="relative h-full bg-black overflow-hidden"
               style={{ boxShadow: "0 40px 120px rgba(0,0,0,0.8)" }}
             >
-              {SHOWREEL_ID ? (
+              {SHOWREEL_FILE || SHOWREEL_ID ? (
                 <>
                   {/* Overlay: captures wheel events for snap-scroll and turns ONE click into play / pause.
                       The bottom strip (YouTube's control bar) is left uncovered. */}
-                  <div
+                  {!SHOWREEL_FILE && <div
                     className="absolute inset-x-0 top-0"
                     role="button"
                     aria-label="Play / pause showreel"
                     onClick={togglePlay}
                     style={{ zIndex: 10, bottom: CONTROLS_PX, background: "transparent", cursor: "pointer" }}
-                  />
+                  />}
                   {/* Our cover with a play button, until the first play (then the player shows) */}
                   {!started && (
                     <div
@@ -184,7 +192,18 @@ export default function Showreel() {
                       </span>
                     </div>
                   )}
-                  <iframe
+                  {SHOWREEL_FILE ? (
+                    <video
+                      ref={videoRef}
+                      src={SHOWREEL_FILE}
+                      poster={SHOWREEL_POSTER}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      onPlay={() => setStarted(true)}
+                      className="absolute inset-0 w-full h-full object-contain bg-black"
+                    />
+                  ) : <iframe
                     ref={iframeRef}
                     onLoad={startListening}
                     src={`https://www.youtube.com/embed/${SHOWREEL_ID}?autoplay=0&controls=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`}
@@ -193,7 +212,7 @@ export default function Showreel() {
                     allowFullScreen
                     className="absolute inset-0 w-full h-full"
                     style={{ border: "none" }}
-                  />
+                  />}
                 </>
               ) : (
                 /* Coming soon: no video yet */
@@ -233,8 +252,19 @@ export default function Showreel() {
           <span className="text-[9px] tracking-[0.25em] text-gold/30" style={{ fontFamily: "'Courier New', monospace" }}>
             [{timecode}]
           </span>
+          {SHOWREEL_FILE && (
+            <a
+              href="/reel-credits.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] text-center text-muted hover:text-gold transition-colors px-3"
+              style={{ fontFamily: "Inter, sans-serif" }}
+            >
+              Pilot vs Soldier animation: Ahmad Firdaus · Music: &quot;Failing Defense&quot;, Kevin MacLeod (CC BY 4.0) · Full credits
+            </a>
+          )}
           <span className="text-[9px] tracking-[0.25em] text-gold/20" style={{ fontFamily: "'Courier New', monospace" }}>
-            30FPS · 4K
+            {SHOWREEL_FILE ? "24FPS · HD" : "30FPS · 4K"}
           </span>
         </div>
       </div>

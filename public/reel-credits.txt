@@ -1,0 +1,21 @@
+ALVARO CAVERO JARNE - VFX REEL 2026 - CREDITS
+
+Animation (Pilot vs Soldier): Ahmad Firdaus
+
+Music: "Failing Defense" by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+3D models (Sketchfab, CC BY 4.0, modified):
+- "F-22 Raptor" and "F22 Raptor FREE" by NLM-Group
+- "USS Nimitz CVN-68" by MirzaArrafiE
+- "1:1 Low poly US NAVY DDG-51 USS Arleigh Burke" by WTigerTw
+- "SH-60B Seahawk Helicopter" by MirzaArrafiERV_45
+- "Humvee" by 8sianDude
+- "Male Ramp Worker Idle (Blue Trousers)" by Swissport_Academy (animation: Mixamo)
+- "3D Tower Capture - Telecom Cell Tower" by Skydio
+
+Dropship: ship base model generated with Meshy AI
+Footage (Dropship Landing, Tornado Barn): Pexels
+Textures and HDRIs: Poly Haven (CC0)
+Sound effects: Freesound (CC0)
